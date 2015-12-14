@@ -76,7 +76,7 @@ def ensure_exist(filename):
     RuntimeError: can not find xfdasfda33fe
     '''
     if not os.path.exists(filename):
-        txt = "can not find %s" % filename
+        txt = "can not find {0!s}".format(filename)
         raise RuntimeError(txt)
 
 
@@ -92,7 +92,7 @@ def ensure_not_none_or_string(obj):
     ValueError: <test> is a wrong input. Can not use `None` or string type
     '''
     name = obj.__str__()
-    msg = "<%s> is a wrong input. Can not use `None` or string type" % name
+    msg = "<{0!s}> is a wrong input. Can not use `None` or string type".format(name)
     if obj is None or isinstance(obj, string_types):
         raise ValueError(msg)
 

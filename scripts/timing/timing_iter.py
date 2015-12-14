@@ -14,7 +14,7 @@ def iterframe_(traj):
 
 @Timer()
 def iterchunk_(traj, chunksize):
-    print('iterchunk_ : %s' % chunksize)
+    print('iterchunk_ : {0!s}'.format(chunksize))
     for c in pt.iterchunk(traj, chunksize=chunksize):
         pass
 

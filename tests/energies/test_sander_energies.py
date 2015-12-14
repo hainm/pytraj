@@ -7,7 +7,7 @@ from pytraj.testing import amberhome, aa_eq
 
 # adapted test from $AMBERHOME/test/sanderapi/test.py
 def assert_close(x, y, tol=1E-4):
-    print("computed = %s, expected = %s" % (x, y))
+    print("computed = {0!s}, expected = {1!s}".format(x, y))
     assert abs(x - y) < tol
 
 

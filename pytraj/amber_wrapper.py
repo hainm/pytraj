@@ -50,8 +50,8 @@ def minimize(traj, engine='sander', input=None, top=None):
         for frame in traj:
             pt.write_traj("tmp_frame.rst7", frame, top=_top, overwrite=True)
             os.system(
-                "%s -O -p tmp.prmtop -c tmp_frame.rst7.1 -r min.r -i min.in" %
-                (_engine))
+                "{0!s} -O -p tmp.prmtop -c tmp_frame.rst7.1 -r min.r -i min.in".format(
+                (_engine)))
             f0 = pt.load("min.r", traj.top)[0]
             # update coords
             frame.xyz[:] = f0.xyz

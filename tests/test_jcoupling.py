@@ -17,8 +17,8 @@ class Test(unittest.TestCase):
         txt = '''
         parm ./data/tz2.parm7
         trajin data/tz2.nc
-        jcoupling kfile %s
-        ''' % kfile
+        jcoupling kfile {0!s}
+        '''.format(kfile)
         cpptraj_out = pt.datafiles.load_cpptraj_output(txt)[1:]
         aa_eq(d1.values, cpptraj_out.values)
 

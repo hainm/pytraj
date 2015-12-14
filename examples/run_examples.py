@@ -34,7 +34,7 @@ with open("log", 'r') as log_file:
             i_fails += 1
             print(line)
 
-print("%s FAILs" % i_fails)
+print("{0!s} FAILs".format(i_fails))
 print("fail files: \n")
 os.system("grep File log")
 

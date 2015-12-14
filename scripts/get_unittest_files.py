@@ -26,8 +26,8 @@ for pyfile in testlist:
         # or one with "import unittest # pragma no_test"
         if base_line in txt:
             if not base_line + " # pragma no_test" in txt and not "#" + base_line in txt:
-                line0 = "echo ./%s \n" % pyfile
-                line = "python ./%s \n" % pyfile
+                line0 = "echo ./{0!s} \n".format(pyfile)
+                line = "python ./{0!s} \n".format(pyfile)
                 # print(pyfile)
                 lines.append(line0)
                 lines.append(line)

@@ -29,7 +29,7 @@ for classname in list(cpp.classes.keys()):
     # create enum
     if cpp.classes[classname]['enums']['public']:
         for enumlist in cpp.classes[classname]['enums']['public']:
-            print(indent + "# %s" % sys.argv[1])
+            print(indent + "# {0!s}".format(sys.argv[1]))
             edictname = enumlist['name']
             if 'Type' in edictname:
                 edictname = edictname.replace("Type", "")
@@ -40,9 +40,9 @@ for classname in list(cpp.classes.keys()):
             for enumvar in enumlist['values']:
                 enumvarname = enumvar['name']
                 if enum_to_string:
-                    print(indent * 2 + '%s : "%s",' % (enumvarname, enumvarname))
+                    print(indent * 2 + '{0!s} : "{1!s}",'.format(enumvarname, enumvarname))
                 else:
-                    print(indent * 2 + '"%s" : %s,' % (enumvarname, enumvarname))
+                    print(indent * 2 + '"{0!s}" : {1!s},'.format(enumvarname, enumvarname))
 
             # end dict
             print("}")

@@ -32,9 +32,9 @@ print_blank_line(2)
 # make assumption that there's only one class in header file
 for classname in list(cpp.classes.keys()):
     # declare cpp class
-    print('cdef class %s:' % (classname))
+    print('cdef class {0!s}:'.format((classname)))
     print('    def __cinit__(self):')
-    print('        self.thisptr = new _%s()' % classname)
+    print('        self.thisptr = new _{0!s}()'.format(classname))
     print_blank_line(1)
     print('    def __dealloc__(self):')
     print('        del self.thisptr')
@@ -56,5 +56,5 @@ for classname in list(cpp.classes.keys()):
             line.remove_preassignment()
             line.insert_self_word()
             if not line.has_ignored_words():
-                print("%sdef %s" % (indent, line.myline))
+                print("{0!s}def {1!s}".format(indent, line.myline))
                 print_blank_line(1)

@@ -18,8 +18,8 @@ class TestDihedral(unittest.TestCase):
         txt = '''
         parm ./data/Tc5b.top
         trajin ./data/md1_prod.Tc5b.x
-        dihedral %s
-        ''' % mask
+        dihedral {0!s}
+        '''.format(mask)
         d0 = pt.dihedral(traj, mask, dtype='dataset').to_ndarray()
         d1 = pt.dihedral(traj, mask)
         d2 = pt.calc_dihedral(fa, mask)

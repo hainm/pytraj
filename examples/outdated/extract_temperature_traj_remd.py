@@ -52,8 +52,8 @@ def get_frames_same_T():
     print(cpptraj[5].coords[:10])
     for idx, framepy in enumerate(f4922):
         assert_almost_equal(framepy.coords, cpptraj[idx].coords)
-        print("rmsd between pytraj Frame and cpptraj Frame = %s " %
-              framepy.rmsd(cpptraj[idx]))
+        print("rmsd between pytraj Frame and cpptraj Frame = {0!s} ".format(
+              framepy.rmsd(cpptraj[idx])))
 
     # FIXME: `rmsd` do the fitting in the fly
     # coords of frame would be changed

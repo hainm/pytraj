@@ -32,7 +32,7 @@ for fname in testlist:
                 testlist.remove(fname)
 
 for pyfile in testlist:
-    line = "python ./%s \n" % pyfile
+    line = "python ./{0!s} \n".format(pyfile)
     lines.append(line)
 
 with open("./TestListTravis.sh", 'w') as fh:

@@ -20,7 +20,7 @@ for testfile in glob("test*.py"):
         lines = fhtest.readlines()
         for i, line in enumerate(lines):
             for oldword, newword in zip(need2fixed, newlist):
-                tmp = ".%s" % oldword
+                tmp = ".{0!s}".format(oldword)
                 pytmp = "pytraj" + tmp
                 if tmp in line and pytmp not in line:
                     lines[i] = line.replace(tmp, "." + newword)

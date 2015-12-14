@@ -17,5 +17,5 @@ def init_display(color='#0080FF'):
 def make_bar(idx, max_frames):
     '''work with jupyter notebook.
     '''
-    s = "$('div#%s').width('%i%%')" % (divid, 100 * idx / max_frames)
+    s = "$('div#{0!s}').width('{1:d}%')".format(divid, 100 * idx / max_frames)
     display(Javascript(s))

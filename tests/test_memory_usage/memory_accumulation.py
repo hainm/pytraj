@@ -141,4 +141,4 @@ for traj in tlist[:1]:
 
     for func in func_list:
         mem = max(memory_usage(func))
-        print("%s : %s" % (func.__name__, mem))
+        print("{0!s} : {1!s}".format(func.__name__, mem))

@@ -151,8 +151,8 @@ class Line_codegen:
         p = re.compile("vector\[(\w+)\] const&")
         words = re.findall(p, self.myline)
         for word in words:
-            oldp = "vector[%s] const&" % word
-            newp = "const vector[%s]&" % word
+            oldp = "vector[{0!s}] const&".format(word)
+            newp = "const vector[{0!s}]&".format(word)
             self.replace(oldp, newp)
 
     def remove_word(self):
