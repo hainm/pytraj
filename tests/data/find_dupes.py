@@ -13,8 +13,8 @@ def find_dupes(my_dir='.'):
         lower = myfile.lower()
         if lower in myfiles_lower:
             i_duplicated += 1
-            print('\033[91m%s\033[0m differs only by case! Change its name.' %
-                  myfile)
+            print('\033[91m{0!s}\033[0m differs only by case! Change its name.'.format(
+                  myfile))
         else:
             myfiles_lower.add(lower)
     return i_duplicated

@@ -10,8 +10,8 @@ for pyfile in testlist:
         txt = fh.read()
         if "import unittest" in txt and not "#import unittest" in txt:
             if keyword in txt:
-                line0 = "echo ./%s \n" % pyfile
-                line = "python ./%s || exit 1 \n" % pyfile
+                line0 = "echo ./{0!s} \n".format(pyfile)
+                line = "python ./{0!s} || exit 1 \n".format(pyfile)
                 lines.append(line0)
                 lines.append(line)
 

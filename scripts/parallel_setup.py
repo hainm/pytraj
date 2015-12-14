@@ -13,7 +13,7 @@ from multiprocessing import Pool
 
 def func(rank):
     # openmp
-    os.system('python setup.py build_ext --rank=%s -i' % rank)
+    os.system('python setup.py build_ext --rank={0!s} -i'.format(rank))
 
     # double free memory
     #os.system('python setup.py build --rank=%s' % rank)

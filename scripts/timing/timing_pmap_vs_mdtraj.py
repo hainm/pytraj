@@ -18,7 +18,7 @@ def rmsd_():
     def pmap_(n_cores):
         print('n_cores = ', n_cores)
         traj = pt.iterload(fname, tname)
-        print('traj size = %s (GB)' % traj._estimated_GB)
+        print('traj size = {0!s} (GB)'.format(traj._estimated_GB))
         x = pt.pmap(n_cores, pt.rmsd, traj, mask='!:WAT', ref=traj[0])
         return x
 

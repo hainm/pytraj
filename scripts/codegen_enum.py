@@ -36,23 +36,23 @@ def create_enum_of_dict(fname, mode='', cpptrajsrc=CPPTRAJSRC):
         for enumlist in cpp.classes[classname]['enums']['public']:
             print("\n")
             if make_dict:
-                print("from %s cimport *" % fname)
+                print("from {0!s} cimport *".format(fname))
             else:
-                print('cdef extern from "%s":' % fname)
+                print('cdef extern from "{0!s}":'.format(fname))
             enumname = enumlist['name']
             enumext = classname + "::" + enumname
             if not make_dict:
-                print(indent + 'ctypedef enum %s "%s":' % (enumname, enumext))
+                print(indent + 'ctypedef enum {0!s} "{1!s}":'.format(enumname, enumext))
             else:
                 enumname = enumname.replace("Type", "")
-                print("%sDict = {" % enumname)
+                print("{0!s}Dict = {{".format(enumname))
             for enumvar in enumlist['values']:
                 enumvarname = enumvar['name']
                 enumvarnameext = classname + "::" + enumvarname
                 if not make_dict:
-                    print(indent * 2 + '%s "%s"' % (enumvarname, enumvarnameext))
+                    print(indent * 2 + '{0!s} "{1!s}"'.format(enumvarname, enumvarnameext))
                 else:
-                    print(indent + '"%s" : %s, ' % (enumvarname, enumvarname))
+                    print(indent + '"{0!s}" : {1!s}, '.format(enumvarname, enumvarname))
             if make_dict:
                 print(indent + "}")
 

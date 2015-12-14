@@ -21,5 +21,5 @@ for ext_name in pyxfiles:
     sofile = ext_name + ".*.so"
 
     for f in [pyxfile, sofile]:
-        do_this = "mv %s trash" % f
+        do_this = "mv {0!s} trash".format(f)
         os.system(do_this)

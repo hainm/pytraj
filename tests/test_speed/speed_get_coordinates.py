@@ -18,12 +18,12 @@ def _get_coordinates(traj):
 def run_cpptraj():
     text = '''
     parm tc5bwat.top
-    trajin md.nc 0 %s
+    trajin md.nc 0 {0!s}
     autoimage
     rms first @CA
     strip !@CA
     createcrd
-    ''' % str(n_frames)
+    '''.format(str(n_frames))
     state = pt.datafiles.load_cpptraj_state(text)
     state.run()
     state.data[-1].xyz

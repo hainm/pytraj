@@ -35,7 +35,7 @@ with open(filename, 'r') as fh:
     linelist = " ".join(fh.readlines())
     for word in stdlist:
         if word in linelist:
-            print("from libcpp.%s cimport %s" % (word, word))
+            print("from libcpp.{0!s} cimport {1!s}".format(word, word))
 
 for f_include in cpp.includes:
     # remove "
@@ -43,31 +43,31 @@ for f_include in cpp.includes:
         f_include = f_include.split('"')[1]
     # import stuff (in cpptraj header files, need to add libcpp.* too)
     if not f_include.startswith("<"):
-        print("from %s cimport *" % (f_include.split(".")[0]))
+        print("from {0!s} cimport *".format((f_include.split(".")[0])))
 
 print_blank_line(2)
-print('cdef extern from "%s": ' % short_filename)
+print('cdef extern from "{0!s}": '.format(short_filename))
 
 # make assumption that there's only one class in header file
 for classname in list(cpp.classes.keys()):
     # create enum
     if cpp.classes[classname]['enums']['public']:
         for enumlist in cpp.classes[classname]['enums']['public']:
-            print(indent + "# %s" % sys.argv[1])
+            print(indent + "# {0!s}".format(sys.argv[1]))
             enumname = enumlist['name']
             enumext = classname + "::" + enumname
-            print(indent + 'ctypedef enum %s "%s":' % (enumname, enumext))
+            print(indent + 'ctypedef enum {0!s} "{1!s}":'.format(enumname, enumext))
             for enumvar in enumlist['values']:
                 enumvarname = enumvar['name']
                 enumvarnameext = classname + "::" + enumvarname
-                print(indent * 2 + '%s "%s"' % (enumvarname, enumvarnameext))
+                print(indent * 2 + '{0!s} "{1!s}"'.format(enumvarname, enumvarnameext))
 
     # declare cpp class
     extcl = "_" + classname
     if not need_extra_line:
-        print('%scdef cppclass %s "%s":' % (indent, extcl, classname))
+        print('{0!s}cdef cppclass {1!s} "{2!s}":'.format(indent, extcl, classname))
     else:
-        print('%scdef cppclass %s "%s" (_%s):' % (indent, extcl, classname, actionroot))
+        print('{0!s}cdef cppclass {1!s} "{2!s}" (_{3!s}):'.format(indent, extcl, classname, actionroot))
     methods = cpp.classes[classname]['methods']['public']
     for method in methods:
         line = Line_codegen(method['debug'])
@@ -86,8 +86,8 @@ for classname in list(cpp.classes.keys()):
 
 for classname in list(cpp.classes.keys()):
     if not need_extra_line:
-        print("cdef class %s:" % classname)
+        print("cdef class {0!s}:".format(classname))
     else:
-        print("cdef class %s (%s):" % (classname, actionroot))
-    print("%scdef _%s* thisptr" % (indent, classname))
+        print("cdef class {0!s} ({1!s}):".format(classname, actionroot))
+    print("{0!s}cdef _{1!s}* thisptr".format(indent, classname))
     print()

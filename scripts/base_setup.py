@@ -13,7 +13,7 @@ MAJOR = 0
 MINOR = 1
 MICRO = 3
 ISRELEASED = False
-VERSION = '%d.%d.%d' % (MAJOR, MINOR, MICRO)
+VERSION = '{0:d}.{1:d}.{2:d}'.format(MAJOR, MINOR, MICRO)
 
 
 message_cython = '''

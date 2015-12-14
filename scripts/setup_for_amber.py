@@ -256,7 +256,7 @@ def remind_ld_lib_path(build_tag):
         print("")
         print("")
         #print (batman)
-        print("make sure to add %s to your LD_LIBRARY_PATH" % libdir)
+        print("make sure to add {0!s} to your LD_LIBRARY_PATH".format(libdir))
         print("")
     else:
         print("not able to install pytraj")

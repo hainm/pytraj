@@ -18,5 +18,5 @@ for p in pxd_include_dirs:
 print("move old cythonized files to ./trash folder")
 for ext_name in pyxfiles:
     pyxfile = ext_name + ".cpp"
-    do_this = "git add %s" % pyxfile
+    do_this = "git add {0!s}".format(pyxfile)
     os.system(do_this)

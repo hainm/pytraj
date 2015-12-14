@@ -14,4 +14,4 @@ flist = keyword_flist & all_test
 
 for fname in flist:
     print(fname)
-    os.system("python %s" % fname)
+    os.system("python {0!s}".format(fname))
