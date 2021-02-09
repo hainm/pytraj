@@ -48,7 +48,7 @@ def test_cluster_kmeans(tmpdir):
         assert os.path.exists('pytraj_cpopvtime.agr')
 
 
-def test_cluster_dbscan():
+def test_cluster_dbscan(tmpdir):
     command = """
     parm {}
     trajin {}
@@ -56,7 +56,7 @@ def test_cluster_dbscan():
     cluster crdset crd1 C0 @CA dbscan epsilon 1.7 minpoints 5
     """.format(tz2_top, tz2_trajin)
 
-    with tempfolder():
+    with tmpdir.as_cwd():
         state = pt.load_cpptraj_state(command)
         with capture_stdout() as (out, _):
             state.run()
@@ -64,6 +64,17 @@ def test_cluster_dbscan():
         data = pt.cluster.dbscan(
             traj, mask='@CA', options='epsilon 1.7 minpoints 5')
         aa_eq(state.data[-2], data.cluster_index)
+        assert data._algorithm == 'dbscan'
+        assert data._cpptraj_command == 'dbscan  crdset DEFAULT_NAME epsilon 1.7 minpoints 5 summary'
+
+        # wrong options
+        data = pt.cluster.dbscan(
+            traj, mask='@CA', options='minpoints 10 epsilon 0.1')
+        assert data.centroids is None
+        # assert data.cluster_index is None
+        print('shape', data.cluster_index.shape)
+        assert data.n_frames == traj.n_frames
+        assert data.fraction is None
 
 
 def test_cluster_hieragglo():

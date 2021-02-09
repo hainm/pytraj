@@ -18,7 +18,7 @@ __all__ = [
 ]
 
 
-class ClusteringDataset(object):
+class ClusteringDataset:
     '''
     Notes
     -----
@@ -36,14 +36,18 @@ class ClusteringDataset(object):
         Total frame
     population : Counter([int, int])
         Number of frames for each cluster
-    fraction : np.ndarray[float]
+    fraction : np.ndarray[float] | None
         Fraction of each cluster
-    centroids : np.ndarray[int]
+    centroids : np.ndarray[int] | None
         Representative frame index for each cluster
     '''
 
-    def __init__(self, cpp_out):
+    def __init__(self, cpp_out, algorithm=None, cpptraj_command=None):
         self._cpp_out = cpp_out
+        self._algorithm = algorithm
+        self._cpptraj_command = cpptraj_command
+        self._cpptraj_log = cpp_out[-1]
+        print('self._cpp_out', self._cpptraj_log)
 
     def summary(self):
         return self._cpp_out[1]
@@ -58,7 +62,8 @@ class ClusteringDataset(object):
 
     @property
     def population(self):
-        return Counter(self.cluster_index)
+        if self.cluster_index:
+            return Counter(self.cluster_index)
 
     @property
     def fraction(self):
@@ -161,7 +166,10 @@ def _cluster(traj,
     dslist.remove_set(dslist[crdname])
     dflist.write_all_datafiles()
     return ClusteringDataset((get_data_from_dtype(dslist[:1], dtype='ndarray'),
-                              out.read()))
+                              out.read()),
+                              algorithm=algorithm,
+                              cpptraj_command=command,
+                              )
 
 
 def hieragglo(traj=None, mask="", options='', dtype='dataset'):
